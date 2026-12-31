@@ -202,6 +202,7 @@ def evidence(args):
         record.update(endpoint=endpoint, endpoint_config=config, model=model)
     except ClientError as error:
         record["endpoint"] = error.response["Error"]["Message"]
+    (ROOT / "docs/evidence").mkdir(parents=True, exist_ok=True)
     for name, value in record.items():
         text = json.dumps(value, indent=2, default=str).replace(account, "<account-id>")
         text = re.sub(r'\n\s*"(CreatedBy|LastModifiedBy)": \{[^{}]*(\{[^{}]*\}[^{}]*)*\},?', "", text)
