@@ -58,8 +58,10 @@ python scripts/cloud.py approve ARN --reason "Metrics reviewed"
 Connect GitHub once. The command prints three values to add as repository **variables**:
 
 ```bash
-python scripts/cloud.py github "repo:OWNER/NAME:ref:refs/heads/main"
+python scripts/cloud.py github "repo:OWNER@OWNER_ID/NAME@REPO_ID:ref:refs/heads/main"
 ```
+
+Both IDs are at `https://api.github.com/repos/OWNER/NAME` (`owner.id` and `id`). Repositories created before 15 July 2026 use `repo:OWNER/NAME:ref:refs/heads/main` instead.
 
 Deploy from GitHub: **Actions > Deploy approved model > Run workflow**, and paste the approved ARN. Then:
 
