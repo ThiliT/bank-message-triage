@@ -114,3 +114,23 @@ $ python -m app.triage events/payment.json --simulate-outage
   ]
 }
 
+$ python -m app.triage events/payment.json --replay-output events/insulting_model_output.json
+{"event": "pii_masked", "types": {}}
+{"event": "triaged", "queue": "payments", "priority": "normal", "draftSource": "template", "modelVersion": "v1", "notes": ["guardrail:output_blocked"]}
+{
+  "queue": "payments",
+  "priority": "normal",
+  "prediction": {
+    "team": "payments",
+    "score": 0.9917832448442121,
+    "modelVersion": "v1"
+  },
+  "draftSource": "template",
+  "summary": null,
+  "draftReply": "Thank you for contacting us. We have received your message and a member of our support team will review it. Please do not share your PIN, password or full card number.",
+  "requiresAgentApproval": true,
+  "notes": [
+    "guardrail:output_blocked"
+  ]
+}
+

@@ -1,0 +1,44 @@
+[
+  {
+    "modelPackageVersion": 1,
+    "pipelineExecution": "k1vojwoa74db",
+    "source": "s3://bank-triage-platform-artifactbucket-pq7g59teduea/evaluation-output/k1vojwoa74db/evaluation.json",
+    "report": {
+      "modelVersion": "v1",
+      "test_count": 3080,
+      "metrics": {
+        "macro_f1": 0.9655216761440721,
+        "security_recall": 0.95,
+        "worst_team_recall": 0.95
+      },
+      "recall_by_team": {
+        "account": 0.99,
+        "cards": 0.9659090909090909,
+        "fees": 0.9520833333333333,
+        "payments": 0.9740740740740741,
+        "security": 0.95
+      }
+    }
+  },
+  {
+    "modelPackageVersion": 2,
+    "pipelineExecution": "fhezdg3rcf5p",
+    "source": "s3://bank-triage-platform-artifactbucket-pq7g59teduea/evaluation-output/fhezdg3rcf5p/evaluation.json",
+    "report": {
+      "modelVersion": "v2",
+      "test_count": 3080,
+      "metrics": {
+        "macro_f1": 0.9655216761440721,
+        "security_recall": 0.95,
+        "worst_team_recall": 0.95
+      },
+      "recall_by_team": {
+        "account": 0.99,
+        "cards": 0.9659090909090909,
+        "fees": 0.9520833333333333,
+        "payments": 0.9740740740740741,
+        "security": 0.95
+      }
+    }
+  }
+]
