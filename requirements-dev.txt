@@ -1,0 +1,4 @@
+-r requirements.txt
+-r requirements-app.txt
+pytest==9.2.0
+cfn-lint==1.64.0

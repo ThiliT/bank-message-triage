@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Serverless endpoint for one approved model package. Deployed by GitHub Actions only.
+Parameters:
+  Project: {Type: String, Default: bank-triage}
+  ModelPackageArn: {Type: String}
+  ServingRoleArn: {Type: String}
+  MemoryMB: {Type: Number, Default: 2048}
+  MaxConcurrency: {Type: Number, Default: 2}
+Resources:
+  # Referencing the package, not its files, ties the endpoint to the exact registry version.
+  Model:
+    Type: AWS::SageMaker::Model
+    Properties:
+      ExecutionRoleArn: !Ref ServingRoleArn
+      PrimaryContainer: {ModelPackageName: !Ref ModelPackageArn}
+      Tags: [{Key: Project, Value: !Ref Project}]
+  EndpointConfig:
+    Type: AWS::SageMaker::EndpointConfig
+    Properties:
+      ProductionVariants:
+        - VariantName: AllTraffic
+          ModelName: !GetAtt Model.ModelName
+          InitialVariantWeight: 1
+          ServerlessConfig:
+            MemorySizeInMB: !Ref MemoryMB
+            MaxConcurrency: !Ref MaxConcurrency
+      Tags: [{Key: Project, Value: !Ref Project}]
+  Endpoint:
+    Type: AWS::SageMaker::Endpoint
+    Properties:
+      EndpointName: !Sub '${Project}-endpoint'
+      EndpointConfigName: !GetAtt EndpointConfig.EndpointConfigName
+Outputs:
+  EndpointName: {Value: !GetAtt Endpoint.EndpointName}

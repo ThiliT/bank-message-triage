@@ -1,0 +1,214 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Long-lived resources for bank message triage (storage, registry, job roles, guardrail)
+# Bucket, repository and job permissions adapted from the workshop repository (see NOTICE.md).
+Parameters:
+  Project:
+    Type: String
+    Default: bank-triage
+Resources:
+  ArtifactBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  ImageRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      ImageTagMutability: IMMUTABLE
+      EmptyOnDelete: true
+  ModelPackageGroup:
+    Type: AWS::SageMaker::ModelPackageGroup
+    Properties:
+      ModelPackageGroupName: !Sub '${Project}-models'
+      ModelPackageGroupDescription: Versioned bank message triage classifiers
+  EndpointLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/sagemaker/Endpoints/${Project}-endpoint'
+      RetentionInDays: 7
+
+  # Runs the training and evaluation containers.
+  JobRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: sagemaker.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: RunJobs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt ArtifactBucket.Arn
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource:
+                  - !Sub '${ArtifactBucket.Arn}/data/*'
+                  - !Sub '${ArtifactBucket.Arn}/training-output/*'
+              - Effect: Allow
+                Action: [s3:PutObject, s3:AbortMultipartUpload]
+                Resource:
+                  - !Sub '${ArtifactBucket.Arn}/training-output/*'
+                  - !Sub '${ArtifactBucket.Arn}/evaluation-output/*'
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action: [ecr:BatchCheckLayerAvailability, ecr:BatchGetImage, ecr:GetDownloadUrlForLayer]
+                Resource: !GetAtt ImageRepository.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogGroup, logs:CreateLogStream, logs:DescribeLogStreams, logs:PutLogEvents]
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/sagemaker/TrainingJobs*'
+                  - !Sub 'arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/sagemaker/ProcessingJobs*'
+              - Effect: Allow
+                Action: cloudwatch:PutMetricData
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    cloudwatch:namespace: [/aws/sagemaker/TrainingJobs, /aws/sagemaker/ProcessingJobs]
+
+  # Orchestrates the pipeline: may start jobs and register models, nothing else.
+  PipelineRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: sagemaker.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: RunPipeline
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: iam:PassRole
+                Resource: !GetAtt JobRole.Arn
+                Condition:
+                  StringEquals: {'iam:PassedToService': sagemaker.amazonaws.com}
+              - Effect: Allow
+                Action:
+                  - sagemaker:CreateTrainingJob
+                  - sagemaker:DescribeTrainingJob
+                  - sagemaker:StopTrainingJob
+                  - sagemaker:CreateProcessingJob
+                  - sagemaker:DescribeProcessingJob
+                  - sagemaker:StopProcessingJob
+                  - sagemaker:AddTags
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:training-job/*'
+                  - !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:processing-job/*'
+              - Effect: Allow
+                Action:
+                  - sagemaker:CreateModelPackageGroup
+                  - sagemaker:DescribeModelPackageGroup
+                  - sagemaker:CreateModelPackage
+                  - sagemaker:DescribeModelPackage
+                  - sagemaker:AddTags
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:model-package-group/${Project}-models'
+                  - !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:model-package/${Project}-models/*'
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub '${ArtifactBucket.Arn}/*'
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action: [ecr:BatchCheckLayerAvailability, ecr:BatchGetImage, ecr:GetDownloadUrlForLayer]
+                Resource: !GetAtt ImageRepository.Arn
+
+  # Assumed by the endpoint to load the approved model.
+  ServingRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: sagemaker.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: {'aws:SourceAccount': !Ref AWS::AccountId}
+      Policies:
+        - PolicyName: ServeModel
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub '${ArtifactBucket.Arn}/training-output/*'
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt ArtifactBucket.Arn
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action: [ecr:BatchCheckLayerAvailability, ecr:BatchGetImage, ecr:GetDownloadUrlForLayer]
+                Resource: !GetAtt ImageRepository.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents, logs:DescribeLogStreams]
+                Resource: !GetAtt EndpointLogs.Arn
+              - Effect: Allow
+                Action: cloudwatch:PutMetricData
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    cloudwatch:namespace: [AWS/SageMaker, /aws/sagemaker/Endpoints]
+
+  Guardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: !Sub '${Project}-guardrail'
+      Description: Masks personal data and blocks unsafe content around the draft-reply model
+      BlockedInputMessaging: This message was blocked by the content policy.
+      BlockedOutputsMessaging: This draft was blocked by the content policy.
+      ContentPolicyConfig:
+        FiltersConfig:
+          - {Type: HATE, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: INSULTS, InputStrength: LOW, OutputStrength: HIGH}
+          - {Type: SEXUAL, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: VIOLENCE, InputStrength: MEDIUM, OutputStrength: HIGH}
+          # Low on input: genuine fraud victims describe crimes.
+          - {Type: MISCONDUCT, InputStrength: LOW, OutputStrength: HIGH}
+          - {Type: PROMPT_ATTACK, InputStrength: HIGH, OutputStrength: NONE}
+      SensitiveInformationPolicyConfig:
+        # Input settings must be explicit: with Action alone, input text was not masked.
+        PiiEntitiesConfig:
+          - {Type: NAME, Action: ANONYMIZE, InputAction: ANONYMIZE, InputEnabled: true, OutputAction: ANONYMIZE, OutputEnabled: true}
+          - {Type: ADDRESS, Action: ANONYMIZE, InputAction: ANONYMIZE, InputEnabled: true, OutputAction: ANONYMIZE, OutputEnabled: true}
+          - {Type: EMAIL, Action: ANONYMIZE, InputAction: ANONYMIZE, InputEnabled: true, OutputAction: ANONYMIZE, OutputEnabled: true}
+          - {Type: PHONE, Action: ANONYMIZE, InputAction: ANONYMIZE, InputEnabled: true, OutputAction: ANONYMIZE, OutputEnabled: true}
+          - {Type: PASSWORD, Action: ANONYMIZE, InputAction: ANONYMIZE, InputEnabled: true, OutputAction: ANONYMIZE, OutputEnabled: true}
+          - {Type: PIN, Action: ANONYMIZE, InputAction: ANONYMIZE, InputEnabled: true, OutputAction: ANONYMIZE, OutputEnabled: true}
+          - {Type: CREDIT_DEBIT_CARD_NUMBER, Action: ANONYMIZE, InputAction: ANONYMIZE, InputEnabled: true, OutputAction: ANONYMIZE, OutputEnabled: true}
+          - {Type: CREDIT_DEBIT_CARD_CVV, Action: ANONYMIZE, InputAction: ANONYMIZE, InputEnabled: true, OutputAction: ANONYMIZE, OutputEnabled: true}
+          - {Type: INTERNATIONAL_BANK_ACCOUNT_NUMBER, Action: ANONYMIZE, InputAction: ANONYMIZE, InputEnabled: true, OutputAction: ANONYMIZE, OutputEnabled: true}
+  GuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
+      # Change this text whenever the guardrail changes, so that a new version is published.
+      Description: r2 explicit input masking
+Outputs:
+  ArtifactBucket: {Value: !Ref ArtifactBucket}
+  ImageRepositoryUri: {Value: !GetAtt ImageRepository.RepositoryUri}
+  JobRoleArn: {Value: !GetAtt JobRole.Arn}
+  PipelineRoleArn: {Value: !GetAtt PipelineRole.Arn}
+  ServingRoleArn: {Value: !GetAtt ServingRole.Arn}
+  GuardrailId: {Value: !GetAtt Guardrail.GuardrailId}
+  GuardrailVersion: {Value: !GetAtt GuardrailVersion.Version}

@@ -1,0 +1,33 @@
+# Separate from training: this workflow can only release a version a person has approved.
+# To roll back, run it again with the ARN of an earlier approved version.
+name: Deploy approved model
+on:
+  workflow_dispatch:
+    inputs:
+      model_package_arn:
+        description: ARN of an approved model package version
+        type: string
+        required: true
+permissions: {contents: read}
+concurrency: {group: deploy-endpoint, cancel-in-progress: false}
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions: {contents: read, id-token: write}
+    env:
+      MODEL_PACKAGE_ARN: ${{ inputs.model_package_arn }}
+      SERVING_ROLE_ARN: ${{ vars.SERVING_ROLE_ARN }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.13'}
+      - run: pip install -r requirements-app.txt
+      - name: Deploy and verify the approved version
+        run: python scripts/release.py deploy "$MODEL_PACKAGE_ARN"
