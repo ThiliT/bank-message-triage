@@ -2,7 +2,7 @@
 
 A small AWS prototype for a digital bank's support team. A custom model on SageMaker routes each customer message to one of five teams. A foundation model on Bedrock writes a summary and draft reply, which an agent reviews before anything is sent.
 
-[Architecture](docs/architecture.md) · [Decision note](docs/decision-note.md) · [Reused code](NOTICE.md) · [Demo video](https://drive.google.com/file/d/1LRioYiXoCwqQbYl8ZsBBm1Ml7aRtKPAW/view)
+[Architecture](docs/architecture.md) · [Decision note](docs/decision-note.md) · [Reused code](NOTICE.md) · [Evidence](docs/evidence) · [Demo video](https://drive.google.com/file/d/1LRioYiXoCwqQbYl8ZsBBm1Ml7aRtKPAW/view)
 
 | Folder | Contents |
 |---|---|
