@@ -17,6 +17,6 @@
 
 **Failure handling.** Calls have short timeouts and at most three attempts. If Bedrock fails or its output is rejected, the message is still routed and the agent gets a fixed template. If the guardrail fails, the model is not called. If the classifier fails, the message goes to manual review as urgent.
 
-**Rollback.** Run the deployment workflow with the previous approved package ARN. The registry keeps the image digest and model file, so nothing is rebuilt. SageMaker keeps the current version serving while it prepares the replacement. Verification is the same as for a release: the endpoint must be InService, the package ARN and `modelVersion` must be the previous ones, and smoke tests must pass. The faulty version is then marked Rejected so it cannot be deployed again.
+**Rollback.** Run the deployment workflow with the previous approved package ARN. The registry keeps the image digest and model file, so nothing is rebuilt. SageMaker keeps the current version serving while it prepares the replacement. Verification is the same as for a release: the endpoint must be InService, the package ARN and `modelVersion` must be the previous ones, and smoke tests must pass. The faulty version is then marked Rejected so it cannot be deployed again. This was tested live: `v2` replaced `v1`, then the workflow restored and verified `v1`.
 
 **Limits.** Pattern matching can miss unusual identifiers. The data is English and short, so performance on long or mixed-language messages is unknown. A production version would add drift monitoring and an audit log.

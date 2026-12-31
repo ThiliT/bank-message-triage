@@ -1,38 +1,38 @@
 {
-  "ModelName": "Model-676Af2NnHKac",
+  "ModelName": "Model-frjwgtgAD1vw",
   "PrimaryContainer": {
     "Mode": "SingleModel",
     "ModelPackageName": "arn:aws:sagemaker:ap-south-1:<account-id>:model-package/bank-triage-models/1"
   },
   "ExecutionRoleArn": "arn:aws:iam::<account-id>:role/bank-triage-platform-ServingRole-PJnWxWXs2ywL",
-  "CreationTime": "2026-12-31 16:21:36.951000+05:30",
-  "ModelArn": "arn:aws:sagemaker:ap-south-1:<account-id>:model/Model-676Af2NnHKac",
+  "CreationTime": "2026-12-31 17:23:04.288000+05:30",
+  "ModelArn": "arn:aws:sagemaker:ap-south-1:<account-id>:model/Model-frjwgtgAD1vw",
   "EnableNetworkIsolation": false,
   "DeploymentRecommendation": {
     "RecommendationStatus": "COMPLETED",
     "RealTimeInferenceRecommendations": [
       {
-        "RecommendationId": "Model-676Af2NnHKac/PbnS8Ers",
+        "RecommendationId": "Model-frjwgtgAD1vw/xIPd3xiT",
         "InstanceType": "ml.g4dn.2xlarge",
         "Environment": {}
       },
       {
-        "RecommendationId": "Model-676Af2NnHKac/rSDXumta",
+        "RecommendationId": "Model-frjwgtgAD1vw/GIfdd8yt",
         "InstanceType": "ml.c5.xlarge",
         "Environment": {}
       },
       {
-        "RecommendationId": "Model-676Af2NnHKac/ooPEDtuk",
+        "RecommendationId": "Model-frjwgtgAD1vw/3nPtKtXK",
         "InstanceType": "ml.c6i.2xlarge",
         "Environment": {}
       }
     ]
   },
   "ResponseMetadata": {
-    "RequestId": "2e34f8a6-1f01-4503-bf37-1e47006e8886",
+    "RequestId": "212f6d98-eeb5-433b-a37d-b265ed87a94d",
     "HTTPStatusCode": 200,
     "HTTPHeaders": {
-      "x-amzn-requestid": "2e34f8a6-1f01-4503-bf37-1e47006e8886",
+      "x-amzn-requestid": "212f6d98-eeb5-433b-a37d-b265ed87a94d",
       "strict-transport-security": "max-age=47304000; includeSubDomains",
       "x-frame-options": "DENY",
       "content-security-policy": "frame-ancestors 'none'",
@@ -40,7 +40,7 @@
       "x-content-type-options": "nosniff",
       "content-type": "application/x-amz-json-1.1",
       "content-length": "1001",
-      "date": "Thu, 31 Dec 2026 11:03:30 GMT"
+      "date": "Thu, 31 Dec 2026 12:00:24 GMT"
     },
     "RetryAttempts": 0
   }

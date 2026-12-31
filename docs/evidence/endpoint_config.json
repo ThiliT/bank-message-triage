@@ -1,10 +1,10 @@
 {
-  "EndpointConfigName": "EndpointConfig-3782Rx71T2qE",
-  "EndpointConfigArn": "arn:aws:sagemaker:ap-south-1:<account-id>:endpoint-config/EndpointConfig-3782Rx71T2qE",
+  "EndpointConfigName": "EndpointConfig-1gJxZ4URK0yy",
+  "EndpointConfigArn": "arn:aws:sagemaker:ap-south-1:<account-id>:endpoint-config/EndpointConfig-1gJxZ4URK0yy",
   "ProductionVariants": [
     {
       "VariantName": "AllTraffic",
-      "ModelName": "Model-676Af2NnHKac",
+      "ModelName": "Model-frjwgtgAD1vw",
       "InitialVariantWeight": 1.0,
       "ServerlessConfig": {
         "MemorySizeInMB": 2048,
@@ -13,16 +13,16 @@
       "VolumeSizeInGB": 5
     }
   ],
-  "CreationTime": "2026-12-31 16:21:39.169000+05:30",
+  "CreationTime": "2026-12-31 17:23:07.029000+05:30",
   "EnableNetworkIsolation": false,
   "MetricsConfig": {
     "EnableDetailedObservability": true
   },
   "ResponseMetadata": {
-    "RequestId": "2b970855-86c9-46e8-bc04-aae36bae13fd",
+    "RequestId": "fa05aa22-fb79-4ee0-8d58-c4bdf39b126b",
     "HTTPStatusCode": 200,
     "HTTPHeaders": {
-      "x-amzn-requestid": "2b970855-86c9-46e8-bc04-aae36bae13fd",
+      "x-amzn-requestid": "fa05aa22-fb79-4ee0-8d58-c4bdf39b126b",
       "strict-transport-security": "max-age=47304000; includeSubDomains",
       "x-frame-options": "DENY",
       "content-security-policy": "frame-ancestors 'none'",
@@ -30,7 +30,7 @@
       "x-content-type-options": "nosniff",
       "content-type": "application/x-amz-json-1.1",
       "content-length": "469",
-      "date": "Thu, 31 Dec 2026 11:03:30 GMT"
+      "date": "Thu, 31 Dec 2026 12:00:24 GMT"
     },
     "RetryAttempts": 0
   }

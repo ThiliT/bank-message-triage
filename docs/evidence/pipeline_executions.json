@@ -1,5 +1,62 @@
 [
   {
+    "PipelineExecutionArn": "arn:aws:sagemaker:ap-south-1:<account-id>:pipeline/bank-triage-pipeline/execution/fhezdg3rcf5p",
+    "StartTime": "2026-12-31 16:36:08.043000+05:30",
+    "PipelineExecutionStatus": "Succeeded",
+    "PipelineExecutionDescription": "Release v2",
+    "PipelineExecutionDisplayName": "execution-1798715168098",
+    "steps": [
+      {
+        "StepName": "RegisterCandidate",
+        "StartTime": "2026-12-31 17:09:01.424000+05:30",
+        "EndTime": "2026-12-31 17:09:02.872000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "RegisterModel": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:model-package/bank-triage-models/2"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "QualityGate",
+        "StartTime": "2026-12-31 17:09:00.174000+05:30",
+        "EndTime": "2026-12-31 17:09:00.779000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "Condition": {
+            "Outcome": "True"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "EvaluateModel",
+        "StartTime": "2026-12-31 17:06:27.023000+05:30",
+        "EndTime": "2026-12-31 17:08:59.425000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "ProcessingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:processing-job/pipelines-fhezdg3rcf5p-EvaluateModel-ZJglNmUvyP"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "TrainModel",
+        "StartTime": "2026-12-31 16:36:08.817000+05:30",
+        "EndTime": "2026-12-31 17:06:26.653000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "TrainingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:training-job/pipelines-fhezdg3rcf5p-TrainModel-NP5kXq19A2"
+          }
+        },
+        "AttemptCount": 1
+      }
+    ]
+  },
+  {
     "PipelineExecutionArn": "arn:aws:sagemaker:ap-south-1:<account-id>:pipeline/bank-triage-pipeline/execution/k1vojwoa74db",
     "StartTime": "2026-12-31 15:39:12.486000+05:30",
     "PipelineExecutionStatus": "Succeeded",

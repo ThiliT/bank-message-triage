@@ -1,6 +1,69 @@
 [
   {
     "ModelPackageGroupName": "bank-triage-models",
+    "ModelPackageVersion": 2,
+    "ModelPackageRegistrationType": "Registered",
+    "ModelPackageArn": "arn:aws:sagemaker:ap-south-1:<account-id>:model-package/bank-triage-models/2",
+    "ModelPackageDescription": "Bank message triage release v2",
+    "CreationTime": "2026-12-31 17:09:02.798000+05:30",
+    "InferenceSpecification": {
+      "Containers": [
+        {
+          "Image": "<account-id>.dkr.ecr.ap-south-1.amazonaws.com/bank-triage-platform-imagerepository-svbgukdff10a@sha256:6eb1936dbd88bb44985f0ed3dac5d644fc049596089235cf35a7d2cb12355579",
+          "ModelDataUrl": "s3://bank-triage-platform-artifactbucket-pq7g59teduea/training-output/pipelines-fhezdg3rcf5p-TrainModel-NP5kXq19A2/output/model.tar.gz",
+          "IsCheckpoint": false
+        }
+      ],
+      "SupportedContentTypes": [
+        "application/json"
+      ],
+      "SupportedResponseMIMETypes": [
+        "application/json"
+      ]
+    },
+    "ModelPackageStatus": "Completed",
+    "ModelPackageStatusDetails": {
+      "ValidationStatuses": [],
+      "ImageScanStatuses": []
+    },
+    "CertifyForMarketplace": false,
+    "ModelApprovalStatus": "Approved",
+    "MetadataProperties": {
+      "GeneratedBy": "arn:aws:sagemaker:ap-south-1:<account-id>:pipeline/bank-triage-pipeline/execution/fhezdg3rcf5p"
+    },
+    "ModelMetrics": {
+      "ModelQuality": {
+        "Statistics": {
+          "ContentType": "application/json",
+          "S3Uri": "s3://bank-triage-platform-artifactbucket-pq7g59teduea/evaluation-output/fhezdg3rcf5p/evaluation.json"
+        }
+      }
+    },
+    "LastModifiedTime": "2026-12-31 17:14:02.005000+05:30",
+    "ApprovalDescription": "Metrics reviewed",
+    "CustomerMetadataProperties": {
+      "ReleaseVersion": "v2"
+    },
+    "SkipModelValidation": "All",
+    "ResponseMetadata": {
+      "RequestId": "a450443a-7c7f-4342-9079-4815bdd6c0c1",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amzn-requestid": "a450443a-7c7f-4342-9079-4815bdd6c0c1",
+        "strict-transport-security": "max-age=47304000; includeSubDomains",
+        "x-frame-options": "DENY",
+        "content-security-policy": "frame-ancestors 'none'",
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/x-amz-json-1.1",
+        "content-length": "1928",
+        "date": "Thu, 31 Dec 2026 12:00:23 GMT"
+      },
+      "RetryAttempts": 0
+    }
+  },
+  {
+    "ModelPackageGroupName": "bank-triage-models",
     "ModelPackageVersion": 1,
     "ModelPackageRegistrationType": "Registered",
     "ModelPackageArn": "arn:aws:sagemaker:ap-south-1:<account-id>:model-package/bank-triage-models/1",
@@ -46,10 +109,10 @@
     },
     "SkipModelValidation": "All",
     "ResponseMetadata": {
-      "RequestId": "848fa008-6020-4102-beed-96359517cc3f",
+      "RequestId": "0533b827-f661-4d17-8f4f-4281e8a172ca",
       "HTTPStatusCode": 200,
       "HTTPHeaders": {
-        "x-amzn-requestid": "848fa008-6020-4102-beed-96359517cc3f",
+        "x-amzn-requestid": "0533b827-f661-4d17-8f4f-4281e8a172ca",
         "strict-transport-security": "max-age=47304000; includeSubDomains",
         "x-frame-options": "DENY",
         "content-security-policy": "frame-ancestors 'none'",
@@ -57,7 +120,7 @@
         "x-content-type-options": "nosniff",
         "content-type": "application/x-amz-json-1.1",
         "content-length": "1926",
-        "date": "Thu, 31 Dec 2026 11:03:29 GMT"
+        "date": "Thu, 31 Dec 2026 12:00:24 GMT"
       },
       "RetryAttempts": 0
     }

@@ -1,0 +1,16 @@
+GitHub Actions evidence, 31 December 2026 (UTC)
+
+CI: tests, template checks, gate accepts a good model and rejects a bad one
+  https://github.com/ThiliT/bank-message-triage/actions/runs/52950088395
+
+Deployment workflow
+  10:51  v1 deployed after approval                    success
+         https://github.com/ThiliT/bank-message-triage/actions/runs/52951255310
+  11:41  v2 refused, still PendingManualApproval       failure (expected)
+         https://github.com/ThiliT/bank-message-triage/actions/runs/52958241123
+  11:44  v2 deployed after approval                    success
+         https://github.com/ThiliT/bank-message-triage/actions/runs/52958655779
+  11:52  rollback: v1 deployed again and verified      success
+         https://github.com/ThiliT/bank-message-triage/actions/runs/52959683033
+
+endpoint_verification.txt was captured after the rollback, so it shows v1.
