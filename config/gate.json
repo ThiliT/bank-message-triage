@@ -1,0 +1,8 @@
+[
+  {"name": "MinMacroF1", "metric": "macro_f1", "minimum": 0.90,
+   "why": "Overall quality with every team weighted equally, so large teams cannot hide small ones."},
+  {"name": "MinSecurityRecall", "metric": "security_recall", "minimum": 0.90,
+   "why": "A missed stolen-card or fraud message is the most harmful error in this workflow."},
+  {"name": "MinWorstTeamRecall", "metric": "worst_team_recall", "minimum": 0.85,
+   "why": "No team may be left with an unusable queue."}
+]
