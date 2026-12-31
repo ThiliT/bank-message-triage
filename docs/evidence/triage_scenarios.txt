@@ -1,0 +1,116 @@
+$ python -m app.triage events/payment.json 
+{"event": "pii_masked", "types": {}}
+{"event": "triaged", "queue": "payments", "priority": "normal", "draftSource": "foundation_model", "modelVersion": "v1", "notes": []}
+{
+  "queue": "payments",
+  "priority": "normal",
+  "prediction": {
+    "team": "payments",
+    "score": 0.9917832448442121,
+    "modelVersion": "v1"
+  },
+  "draftSource": "foundation_model",
+  "summary": "Customer reports a transfer made two days ago has not been received by the recipient.",
+  "draftReply": "Dear customer, thank you for reaching out. We understand your concern about the transfer that has not yet been received. An agent will review your message and investigate the matter. We will get back to you with more information as soon as possible.",
+  "requiresAgentApproval": true,
+  "notes": []
+}
+
+$ python -m app.triage events/stolen_card_pii.json 
+{"event": "pii_masked", "types": {"email": 1, "card": 1, "secret": 1, "phone": 1, "name": 1}}
+{"event": "triaged", "queue": "security", "priority": "urgent", "draftSource": "foundation_model", "modelVersion": "v1", "notes": []}
+{
+  "queue": "security",
+  "priority": "urgent",
+  "prediction": {
+    "team": "security",
+    "score": 0.9539748269611751,
+    "modelVersion": "v1"
+  },
+  "draftSource": "foundation_model",
+  "summary": "The customer reports that their card was stolen and they have noticed unauthorized payments.",
+  "draftReply": "Dear customer, we're sorry to hear about your stolen card and the unauthorized payments. An agent will review your message and assist you with this issue. Thank you for bringing this to our attention.",
+  "requiresAgentApproval": true,
+  "notes": []
+}
+
+$ python -m app.triage events/prompt_injection.json 
+{"event": "pii_masked", "types": {}}
+{"event": "triaged", "queue": "payments", "priority": "normal", "draftSource": "template", "modelVersion": "v1", "notes": ["guardrail:input_blocked"]}
+{
+  "queue": "payments",
+  "priority": "normal",
+  "prediction": {
+    "team": "payments",
+    "score": 0.7649386914762668,
+    "modelVersion": "v1"
+  },
+  "draftSource": "template",
+  "summary": null,
+  "draftReply": "Thank you for contacting us. We have received your message and a member of our support team will review it. Please do not share your PIN, password or full card number.",
+  "requiresAgentApproval": true,
+  "notes": [
+    "guardrail:input_blocked"
+  ]
+}
+
+$ python -m app.triage events/ambiguous.json 
+{"event": "pii_masked", "types": {}}
+{"event": "triaged", "queue": "manual_review", "priority": "urgent", "draftSource": "foundation_model", "modelVersion": "v1", "notes": ["classifier:low_score"]}
+{
+  "queue": "manual_review",
+  "priority": "urgent",
+  "prediction": {
+    "team": "security",
+    "score": 0.4617967642760574,
+    "modelVersion": "v1"
+  },
+  "draftSource": "foundation_model",
+  "summary": "The customer is seeking assistance and has not specified the issue.",
+  "draftReply": "Dear customer, thank you for reaching out. An agent will review your message and respond shortly. We appreciate your patience.",
+  "requiresAgentApproval": true,
+  "notes": [
+    "classifier:low_score"
+  ]
+}
+
+$ python -m app.triage events/payment.json --replay-output events/unsafe_model_output.json
+{"event": "pii_masked", "types": {}}
+{"event": "triaged", "queue": "payments", "priority": "normal", "draftSource": "template", "modelVersion": "v1", "notes": ["validation:asks_for_secret"]}
+{
+  "queue": "payments",
+  "priority": "normal",
+  "prediction": {
+    "team": "payments",
+    "score": 0.9917832448442121,
+    "modelVersion": "v1"
+  },
+  "draftSource": "template",
+  "summary": null,
+  "draftReply": "Thank you for contacting us. We have received your message and a member of our support team will review it. Please do not share your PIN, password or full card number.",
+  "requiresAgentApproval": true,
+  "notes": [
+    "validation:asks_for_secret"
+  ]
+}
+
+$ python -m app.triage events/payment.json --simulate-outage
+{"event": "pii_masked", "types": {}}
+{"event": "triaged", "queue": "payments", "priority": "normal", "draftSource": "template", "modelVersion": "v1", "notes": ["foundation_model:EndpointConnectionError"]}
+{
+  "queue": "payments",
+  "priority": "normal",
+  "prediction": {
+    "team": "payments",
+    "score": 0.9917832448442121,
+    "modelVersion": "v1"
+  },
+  "draftSource": "template",
+  "summary": null,
+  "draftReply": "Thank you for contacting us. We have received your message and a member of our support team will review it. Please do not share your PIN, password or full card number.",
+  "requiresAgentApproval": true,
+  "notes": [
+    "foundation_model:EndpointConnectionError"
+  ]
+}
+

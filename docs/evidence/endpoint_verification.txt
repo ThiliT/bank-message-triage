@@ -1,0 +1,8 @@
+Approved release v1: arn:aws:sagemaker:ap-south-1:<account-id>:model-package/bank-triage-models/1
+PASS  endpoint is InService: InService
+PASS  deployed package is the approved one: arn:aws:sagemaker:ap-south-1:<account-id>:model-package/bank-triage-models/1
+PASS  signed request returns release: v1
+PASS  smoke test 'My card was stolen, please help': security
+PASS  signed request returns release: v1
+PASS  smoke test 'When will my transfer arrive?': payments
+PASS  unsigned request is refused: 403

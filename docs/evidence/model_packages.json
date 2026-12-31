@@ -1,0 +1,65 @@
+[
+  {
+    "ModelPackageGroupName": "bank-triage-models",
+    "ModelPackageVersion": 1,
+    "ModelPackageRegistrationType": "Registered",
+    "ModelPackageArn": "arn:aws:sagemaker:ap-south-1:<account-id>:model-package/bank-triage-models/1",
+    "ModelPackageDescription": "Bank message triage release v1",
+    "CreationTime": "2026-12-31 16:00:42.770000+05:30",
+    "InferenceSpecification": {
+      "Containers": [
+        {
+          "Image": "<account-id>.dkr.ecr.ap-south-1.amazonaws.com/bank-triage-platform-imagerepository-svbgukdff10a@sha256:6eb1936dbd88bb44985f0ed3dac5d644fc049596089235cf35a7d2cb12355579",
+          "ModelDataUrl": "s3://bank-triage-platform-artifactbucket-pq7g59teduea/training-output/pipelines-k1vojwoa74db-TrainModel-2Vk5Q9xD1j/output/model.tar.gz",
+          "IsCheckpoint": false
+        }
+      ],
+      "SupportedContentTypes": [
+        "application/json"
+      ],
+      "SupportedResponseMIMETypes": [
+        "application/json"
+      ]
+    },
+    "ModelPackageStatus": "Completed",
+    "ModelPackageStatusDetails": {
+      "ValidationStatuses": [],
+      "ImageScanStatuses": []
+    },
+    "CertifyForMarketplace": false,
+    "ModelApprovalStatus": "Approved",
+    "MetadataProperties": {
+      "GeneratedBy": "arn:aws:sagemaker:ap-south-1:<account-id>:pipeline/bank-triage-pipeline/execution/k1vojwoa74db"
+    },
+    "ModelMetrics": {
+      "ModelQuality": {
+        "Statistics": {
+          "ContentType": "application/json",
+          "S3Uri": "s3://bank-triage-platform-artifactbucket-pq7g59teduea/evaluation-output/k1vojwoa74db/evaluation.json"
+        }
+      }
+    },
+    "LastModifiedTime": "2026-12-31 16:16:15.730000+05:30",
+    "ApprovalDescription": "Metrics reviewed",
+    "CustomerMetadataProperties": {
+      "ReleaseVersion": "v1"
+    },
+    "SkipModelValidation": "All",
+    "ResponseMetadata": {
+      "RequestId": "848fa008-6020-4102-beed-96359517cc3f",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amzn-requestid": "848fa008-6020-4102-beed-96359517cc3f",
+        "strict-transport-security": "max-age=47304000; includeSubDomains",
+        "x-frame-options": "DENY",
+        "content-security-policy": "frame-ancestors 'none'",
+        "cache-control": "no-cache, no-store, must-revalidate",
+        "x-content-type-options": "nosniff",
+        "content-type": "application/x-amz-json-1.1",
+        "content-length": "1926",
+        "date": "Thu, 31 Dec 2026 11:03:29 GMT"
+      },
+      "RetryAttempts": 0
+    }
+  }
+]

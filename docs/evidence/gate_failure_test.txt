@@ -1,0 +1,13 @@
+=== good-candidate ===
+Trained good-candidate on 9947 messages, teams: [np.str_('account'), np.str_('cards'), np.str_('fees'), np.str_('payments'), np.str_('security')]
+PASS  metrics.macro_f1             0.966  (minimum 0.90)
+PASS  metrics.security_recall      0.950  (minimum 0.90)
+PASS  metrics.worst_team_recall    0.950  (minimum 0.85)
+Next pipeline step: RegisterCandidate
+=== truncated-data-candidate ===
+Trained truncated-data-candidate on 60 messages, teams: [np.str_('account'), np.str_('cards'), np.str_('fees'), np.str_('payments'), np.str_('security')]
+FAIL  metrics.macro_f1             0.569  (minimum 0.90)
+FAIL  metrics.security_recall      0.300  (minimum 0.90)
+FAIL  metrics.worst_team_recall    0.300  (minimum 0.85)
+Next pipeline step: RejectCandidate
+Bad candidate rejected as expected.

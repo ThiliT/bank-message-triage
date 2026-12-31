@@ -1,0 +1,47 @@
+{
+  "ModelName": "Model-676Af2NnHKac",
+  "PrimaryContainer": {
+    "Mode": "SingleModel",
+    "ModelPackageName": "arn:aws:sagemaker:ap-south-1:<account-id>:model-package/bank-triage-models/1"
+  },
+  "ExecutionRoleArn": "arn:aws:iam::<account-id>:role/bank-triage-platform-ServingRole-PJnWxWXs2ywL",
+  "CreationTime": "2026-12-31 16:21:36.951000+05:30",
+  "ModelArn": "arn:aws:sagemaker:ap-south-1:<account-id>:model/Model-676Af2NnHKac",
+  "EnableNetworkIsolation": false,
+  "DeploymentRecommendation": {
+    "RecommendationStatus": "COMPLETED",
+    "RealTimeInferenceRecommendations": [
+      {
+        "RecommendationId": "Model-676Af2NnHKac/PbnS8Ers",
+        "InstanceType": "ml.g4dn.2xlarge",
+        "Environment": {}
+      },
+      {
+        "RecommendationId": "Model-676Af2NnHKac/rSDXumta",
+        "InstanceType": "ml.c5.xlarge",
+        "Environment": {}
+      },
+      {
+        "RecommendationId": "Model-676Af2NnHKac/ooPEDtuk",
+        "InstanceType": "ml.c6i.2xlarge",
+        "Environment": {}
+      }
+    ]
+  },
+  "ResponseMetadata": {
+    "RequestId": "2e34f8a6-1f01-4503-bf37-1e47006e8886",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amzn-requestid": "2e34f8a6-1f01-4503-bf37-1e47006e8886",
+      "strict-transport-security": "max-age=47304000; includeSubDomains",
+      "x-frame-options": "DENY",
+      "content-security-policy": "frame-ancestors 'none'",
+      "cache-control": "no-cache, no-store, must-revalidate",
+      "x-content-type-options": "nosniff",
+      "content-type": "application/x-amz-json-1.1",
+      "content-length": "1001",
+      "date": "Thu, 31 Dec 2026 11:03:30 GMT"
+    },
+    "RetryAttempts": 0
+  }
+}

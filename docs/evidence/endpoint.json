@@ -1,0 +1,46 @@
+{
+  "EndpointName": "bank-triage-endpoint",
+  "EndpointArn": "arn:aws:sagemaker:ap-south-1:<account-id>:endpoint/bank-triage-endpoint",
+  "EndpointConfigName": "EndpointConfig-3782Rx71T2qE",
+  "ProductionVariants": [
+    {
+      "VariantName": "AllTraffic",
+      "DeployedImages": [
+        {
+          "SpecifiedImage": "<account-id>.dkr.ecr.ap-south-1.amazonaws.com/bank-triage-platform-imagerepository-svbgukdff10a@sha256:6eb1936dbd88bb44985f0ed3dac5d644fc049596089235cf35a7d2cb12355579",
+          "ResolvedImage": "<account-id>.dkr.ecr.ap-south-1.amazonaws.com/bank-triage-platform-imagerepository-svbgukdff10a@sha256:6eb1936dbd88bb44985f0ed3dac5d644fc049596089235cf35a7d2cb12355579",
+          "ResolutionTime": "2026-12-31 16:21:41.648000+05:30"
+        }
+      ],
+      "CurrentWeight": 1.0,
+      "DesiredWeight": 1.0,
+      "CurrentInstanceCount": 0,
+      "CurrentServerlessConfig": {
+        "MemorySizeInMB": 2048,
+        "MaxConcurrency": 2
+      }
+    }
+  ],
+  "EndpointStatus": "InService",
+  "CreationTime": "2026-12-31 16:21:41.331000+05:30",
+  "LastModifiedTime": "2026-12-31 16:28:52.204000+05:30",
+  "MetricsConfig": {
+    "EnableDetailedObservability": true
+  },
+  "ResponseMetadata": {
+    "RequestId": "9213778c-ee5e-4106-94d8-96e7e6705c33",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amzn-requestid": "9213778c-ee5e-4106-94d8-96e7e6705c33",
+      "strict-transport-security": "max-age=47304000; includeSubDomains",
+      "x-frame-options": "DENY",
+      "content-security-policy": "frame-ancestors 'none'",
+      "cache-control": "no-cache, no-store, must-revalidate",
+      "x-content-type-options": "nosniff",
+      "content-type": "application/x-amz-json-1.1",
+      "content-length": "942",
+      "date": "Thu, 31 Dec 2026 11:03:29 GMT"
+    },
+    "RetryAttempts": 0
+  }
+}

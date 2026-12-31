@@ -1,0 +1,59 @@
+[
+  {
+    "PipelineExecutionArn": "arn:aws:sagemaker:ap-south-1:<account-id>:pipeline/bank-triage-pipeline/execution/k1vojwoa74db",
+    "StartTime": "2026-12-31 15:39:12.486000+05:30",
+    "PipelineExecutionStatus": "Succeeded",
+    "PipelineExecutionDescription": "Release v1",
+    "PipelineExecutionDisplayName": "execution-1798711752551",
+    "steps": [
+      {
+        "StepName": "RegisterCandidate",
+        "StartTime": "2026-12-31 16:00:41.957000+05:30",
+        "EndTime": "2026-12-31 16:00:42.838000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "RegisterModel": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:model-package/bank-triage-models/1"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "QualityGate",
+        "StartTime": "2026-12-31 16:00:41.197000+05:30",
+        "EndTime": "2026-12-31 16:00:41.558000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "Condition": {
+            "Outcome": "True"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "EvaluateModel",
+        "StartTime": "2026-12-31 15:58:08.029000+05:30",
+        "EndTime": "2026-12-31 16:00:40.214000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "ProcessingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:processing-job/pipelines-k1vojwoa74db-EvaluateModel-YSb9mQ90q1"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "TrainModel",
+        "StartTime": "2026-12-31 15:39:12.973000+05:30",
+        "EndTime": "2026-12-31 15:58:07.388000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "TrainingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:training-job/pipelines-k1vojwoa74db-TrainModel-2Vk5Q9xD1j"
+          }
+        },
+        "AttemptCount": 1
+      }
+    ]
+  }
+]
